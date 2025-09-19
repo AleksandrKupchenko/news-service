@@ -1,14 +1,7 @@
-
 from django.contrib import admin
-from .models import User
+from .models import  Article
 
-from django.contrib import admin
-from .models import Article
-
-admin.site.register(Article)
-
-@admin.register(User)
-class UserAdmin(admin.ModelAdmin):
-    list_display = ("email", "full_name", "is_active", "is_staff")
-    search_fields = ("email", "full_name")
-
+@admin.register(Article)
+class ArticleAdmin(admin.ModelAdmin):
+    list_display = ("title", "published_at")
+    search_fields = ("title", "content")

@@ -11,23 +11,19 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
+import os
+from dotenv import load_dotenv
 
-from dotenv import dotenv_values
-
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
+# Путь к корню проекта
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Загружаем переменные окружения из .env
+load_dotenv(os.path.join(BASE_DIR, '.env'))
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
+# Настройки Django
+SECRET_KEY = os.environ.get("SECRET_KEY")
+NEWSAPI_KEY = os.environ.get("NEWSAPI_KEY")
 
-config = dotenv_values()
-# SECURITY WARNING: keep the secret key used in production secret!
-
-SECRET_KEY = config.get("SECRET_KEY")
-NEWSAPI_KEY = config.get("NEWSAPI_KEY")
-
-# SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
 ALLOWED_HOSTS = []
@@ -44,10 +40,22 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     "rest_framework",
     "drf_yasg",
-    "news",
+    'news.apps.NewsConfig',  
+    'users',
+                      
 ]
 
-AUTH_USER_MODEL = "news.User"
+SWAGGER_SETTINGS = {
+    "SECURITY_DEFINITIONS": {
+        "Bearer": {
+            "type": "apiKey",
+            "name": "Authorization",
+            "in": "header"
+        }
+    },
+}
+
+AUTH_USER_MODEL = "users.User"
 
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 DEFAULT_FROM_EMAIL = "no-reply@example.com"
@@ -141,11 +149,12 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'ru-ru'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = "Asia/Almaty"
+USE_TZ = True
 
 USE_I18N = True
 
-USE_TZ = True
+
 
 
 # Static files (CSS, JavaScript, Images)
